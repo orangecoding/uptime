@@ -1,0 +1,46 @@
+{
+  "name": "uptime",
+  "version": "1.0.0",
+  "author": "Christian Kellner",
+  "private": true,
+  "description": "Lean uptime monitor for HTTP(S), TCP and ping, with alerts through alerta.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "start": "node lib/server.js",
+    "test": "yarn test:server && yarn test:client",
+    "test:server": "vitest run --project server",
+    "test:client": "vitest run --project client",
+    "test:watch": "vitest",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "check": "yarn lint && yarn test",
+    "hash-password": "node lib/cli/hash-password.js",
+    "unban": "node lib/cli/unban.js"
+  },
+  "dependencies": {
+    "@fastify/static": "^11.0.0",
+    "dotenv": "^18.0.10",
+    "fastify": "^5.12.8",
+    "pino": "^10.4.0",
+    "pino-pretty": "^13.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
+    "@tailwindcss/vite": "^4.3.5",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@vitejs/plugin-react": "^6.3.1",
+    "jsdom": "^31.2.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}
