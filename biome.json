@@ -1,7 +1,7 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
   "files": {
-    "includes": ["**", "!dist", "!coverage", "!node_modules", "!graft", "!data"]
+    "includes": ["**", "!dist", "!coverage", "!node_modules", "!graft"]
   },
   "formatter": {
     "enabled": true,

@@ -50,8 +50,7 @@ the phone "up again" replaces "down".
 
 ## Setup
 
-Needs Node 24, yarn (classic) and an empty Postgres database. The tables are created on the
-first start.
+Needs Node 24, yarn (classic) and an empty Postgres database (see [Database](#database)).
 
 ```bash
 createdb uptime
@@ -81,9 +80,36 @@ leave it `false`. Behind a proxy on the same host set `HOST=127.0.0.1` and `TRUS
 otherwise every visitor looks like 127.0.0.1 and one attacker bans everybody. Never set `true` on a
 port the internet reaches directly, anyone could then choose their IP with `X-Forwarded-For`.
 
+## Database
+
+Postgres, reached through `DATABASE_URL`. The app creates its four tables itself on every start
+when they are missing (`lib/db.js`), there are no migrations to run.
+
+| Table            | What is in it                                                               |
+| ---------------- | --------------------------------------------------------------------------- |
+| `monitors`       | The monitors, with Kuma's retry counter and whether alerta knows them down. |
+| `heartbeats`     | One row per check. Kept for 30 days, older ones are deleted once an hour.   |
+| `sessions`       | SHA-256 of each session token and when it expires.                          |
+| `login_failures` | Failed sign-ins and bans per IP (IPv6: per /64).                            |
+
+Every running instance checks all active monitors in its database. Two instances on the same
+database, say a dev server on your laptop and production, check everything twice and send every
+alert twice. Give development a database of its own:
+
+```bash
+createdb uptime_dev
+```
+
+After a reboot pm2 can start the app before Postgres takes connections. The app then waits up to
+two minutes for the database instead of crashing, so pm2 does not give up after ten quick
+restarts. A wrong password or database name stops it right away.
+
+Back up the database like any other, e.g. `pg_dump -Fc uptime > uptime.dump`.
+
 ## Running
 
-The backend is started from the IDE (or `yarn start`), the frontend dev server with:
+The backend is started from the IDE (or `yarn start`) and uses the database in `.env`, the
+frontend dev server with:
 
 ```bash
 yarn dev
@@ -115,12 +141,16 @@ allowed on most distributions; if not, check `sysctl net.ipv4.ping_group_range`.
 
 ```bash
 yarn run check     # lint + all tests
-yarn test:server   # Vitest, lib/**/*.test.js, on PGlite (Postgres in-process, no server needed)
+yarn test:server   # Vitest, lib/**/*.test.js
 yarn test:client   # Vitest + jsdom, src/**/*.test.jsx
 yarn lint:fix      # Biome
 ```
 
 Code layout: `lib/` is the backend (Fastify, `pg`, pino), `src/` the UI (React, Vite,
-Tailwind). The retry rules are in `lib/monitors/status.js`, the loop in `lib/monitors/runner.js`,
-the checks in `lib/monitors/checks.js`, the alerta client in `lib/alerting/alerta.js`, login and
-ban in `lib/routes/auth.js` and `lib/auth/`.
+Tailwind). The schema and connection pool are in `lib/db.js`, the retry rules in
+`lib/monitors/status.js`, the loop in `lib/monitors/runner.js`, the checks in
+`lib/monitors/checks.js`, the alerta client in `lib/alerting/alerta.js`, login and ban in
+`lib/routes/auth.js` and `lib/auth/`.
+
+The server tests need no database server: `lib/test-db.js` gives every test a fresh copy of an
+in-process Postgres (PGlite) with the schema in place.
