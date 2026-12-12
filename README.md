@@ -32,17 +32,17 @@ Only through alerta (`POST /api/notify`), and only on a change that matters:
   first check.
 
 If alerta cannot be reached or rejects the push, the next check tries again, so an alert is not
-lost. The state survives restarts (it is in SQLite). Both pushes of a monitor share a tag, so on
+lost. The state survives restarts (it is in Postgres). Both pushes of a monitor share a tag, so on
 the phone "up again" replaces "down".
 
 ## Security
 
 - **One password, no username.** Stored in `.env` only as a scrypt hash (`yarn hash-password`).
-- **Three wrong passwords ban the IP for 48 hours**, kept in the SQLite table `login_failures`,
+- **Three wrong passwords ban the IP for 48 hours**, kept in the table `login_failures`,
   so a restart lifts nothing. IPv6 clients are banned by their /64. A banned IP gets nothing from
   the API, a valid session cookie included. `yarn unban <ip>` (or `yarn unban --all`) lifts it.
-- Each wrong guess also waits a second. Ban check, password check and failure count run without
-  yielding, so parallel requests cannot get more than three guesses in.
+- Each wrong guess also waits a second. Every attempt is counted in one statement before the
+  password is checked, so parallel requests cannot get more than three guesses in.
 - Session cookie: random token, only its SHA-256 in the database, `HttpOnly`,
   `SameSite=Strict`, `Secure` as soon as the request came in over https.
 - JSON bodies only, unknown fields rejected, requests that change something are refused when the
@@ -50,9 +50,11 @@ the phone "up again" replaces "down".
 
 ## Setup
 
-Needs Node 24 and yarn (classic).
+Needs Node 24, yarn (classic) and an empty Postgres database. The tables are created on the
+first start.
 
 ```bash
+createdb uptime
 nvm use
 yarn install
 cp .env.example .env
@@ -66,7 +68,7 @@ Paste the `AUTH_PASSWORD_HASH=...` line into `.env`, then fill in the rest:
 | `HOST`, `PORT`       | Where the server listens. Default `127.0.0.1:3040`.                                        |
 | `LOG_LEVEL`          | `info` shows monitors going down and up, alerta pushes, logins, bans. `debug` every check. |
 | `TRUST_PROXY`        | `false` without a reverse proxy. Behind one: `loopback` or its IP/CIDR. See below.         |
-| `DATABASE_PATH`      | SQLite file, relative to the project root. Created on first start.                         |
+| `DATABASE_URL`       | Postgres, e.g. `postgres://user:password@127.0.0.1:5432/uptime`. No password: `~/.pgpass`. |
 | `AUTH_PASSWORD_HASH` | Output of `yarn hash-password`. The server refuses to start without a valid hash.          |
 | `SESSION_TTL_HOURS`  | How long a login lasts.                                                                    |
 | `ALERTA_URL`         | Base URL of alerta, e.g. `https://alerta.example.com`. Empty: no alerts at all.            |
@@ -113,12 +115,12 @@ allowed on most distributions; if not, check `sysctl net.ipv4.ping_group_range`.
 
 ```bash
 yarn run check     # lint + all tests
-yarn test:server   # Vitest, lib/**/*.test.js
+yarn test:server   # Vitest, lib/**/*.test.js, on PGlite (Postgres in-process, no server needed)
 yarn test:client   # Vitest + jsdom, src/**/*.test.jsx
 yarn lint:fix      # Biome
 ```
 
-Code layout: `lib/` is the backend (Fastify, `node:sqlite`, pino), `src/` the UI (React, Vite,
+Code layout: `lib/` is the backend (Fastify, `pg`, pino), `src/` the UI (React, Vite,
 Tailwind). The retry rules are in `lib/monitors/status.js`, the loop in `lib/monitors/runner.js`,
 the checks in `lib/monitors/checks.js`, the alerta client in `lib/alerting/alerta.js`, login and
 ban in `lib/routes/auth.js` and `lib/auth/`.
