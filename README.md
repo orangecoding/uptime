@@ -72,7 +72,7 @@ Everything lives in `.env`. `.env.example` has every key with a comment.
 | `SESSION_TTL_HOURS`  | How long a login lasts. 1 to 720 hours.                                                     |
 | `ALERTA_URL`         | Base URL of alerta, e.g. `https://alerta.example.com`. Empty: no alerts at all.             |
 | `ALERTA_API_KEY`     | Your alerta API key (sent as `Authorization: Bearer`).                                      |
-| `ALERTA_ENDPOINTS`   | Comma-separated names of your alerta endpoints, e.g. `homeassistant_zu_hause`.              |
+| `ALERTA_ENDPOINTS`   | Comma-separated names of your alerta endpoints, e.g. `phone`.                               |
 | `ALERTA_TOPIC`       | alerta topic (inbox entry), default `uptime`.                                               |
 
 > [!WARNING]
