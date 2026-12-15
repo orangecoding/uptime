@@ -96,11 +96,11 @@ of a monitor that is checked every 60 seconds and gets 2 retries:
 
 What counts as passed depends on the type:
 
-| Type     | Passes when                                                                                                                                                               |
-| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Type     | Passes when                                                                                                                                                                        |
+| -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | HTTP(S)  | A `GET` (redirects followed) returns a status code from the accepted list. Default `200-299`, ranges and lists like `200-299, 301` work. Response time is the time to the headers. |
-| TCP port | A connection opens. It is closed again right away.                                                                                                                        |
-| Ping     | One ICMP echo request through the system's `ping` command gets an answer.                                                                                                 |
+| TCP port | A connection opens. It is closed again right away.                                                                                                                                 |
+| Ping     | One ICMP echo request through the system's `ping` command gets an answer.                                                                                                          |
 
 ## Alerts
 
@@ -201,13 +201,13 @@ and the build on every push to `master`.
 
 Where things are:
 
-| Path                              | What                                      |
-| --------------------------------- | ----------------------------------------- |
-| `lib/`                            | Backend: Fastify, `pg`, pino              |
-| `src/`                            | UI: React, Vite, Tailwind                 |
-| `lib/db.js`                       | Schema and connection pool                |
-| `lib/monitors/status.js`          | Kuma's retry rules and when to alert      |
-| `lib/monitors/runner.js`          | The check loop                            |
-| `lib/monitors/checks.js`          | The HTTP(S), TCP and ping checks          |
-| `lib/alerting/alerta.js`          | The alerta client                         |
-| `lib/routes/auth.js`, `lib/auth/` | Login, sessions and the ban               |
+| Path                              | What                                 |
+| --------------------------------- | ------------------------------------ |
+| `lib/`                            | Backend: Fastify, `pg`, pino         |
+| `src/`                            | UI: React, Vite, Tailwind            |
+| `lib/db.js`                       | Schema and connection pool           |
+| `lib/monitors/status.js`          | Kuma's retry rules and when to alert |
+| `lib/monitors/runner.js`          | The check loop                       |
+| `lib/monitors/checks.js`          | The HTTP(S), TCP and ping checks     |
+| `lib/alerting/alerta.js`          | The alerta client                    |
+| `lib/routes/auth.js`, `lib/auth/` | Login, sessions and the ban          |
