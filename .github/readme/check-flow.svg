@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" role="img" aria-labelledby="t">
+  <title id="t">One outage of a monitor with 2 retries: three passed checks, two failed checks that stay pending, then down with one push, and one push when it is up again</title>
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #ededf0; }
+    .mono { font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace; }
+    .small { font-size: 15px; fill: #a7a7ae; }
+    .lbl { font-size: 18px; font-weight: 600; }
+    .ptitle { font-size: 18px; font-weight: 600; }
+    .pline { font-size: 15px; fill: #a7a7ae; }
+    .note { font-size: 16px; fill: #8a8a92; }
+    .up { fill: #34d399; }
+    .pending { fill: #fbbf24; }
+    .down { fill: #f87171; }
+    .tick { fill: none; stroke: #ffffff; stroke-opacity: 0.28; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #fd8c66; stroke-opacity: 0.7; stroke-width: 2; stroke-dasharray: 4 5; }
+  </style>
+  <rect width="960" height="420" rx="20" fill="#0b0b0d"/>
+  <line x1="40" y1="216" x2="920" y2="216" stroke="#ffffff" stroke-opacity="0.08" stroke-width="2"/>
+  <g>
+      <path d="M412 110V172" class="wire"/>
+      <circle cx="412" cy="172" r="3.5" fill="#fd8c66"/>
+      <rect x="278" y="26" width="268" height="84" rx="14" fill="#17171b" stroke="#ffffff" stroke-opacity="0.12"/>
+      <g transform="translate(294 46)">
+        <rect width="44" height="44" rx="11" fill="#0b0b0d" stroke="#ffffff" stroke-opacity="0.1"/>
+        <path transform="scale(1.375)" d="M5 17h5l3-7 5 13 3-6h6" fill="none" stroke="#fd8c66" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <text x="352" y="64" class="ptitle">API is down</text>
+      <text x="352" y="88" class="pline">connect ECONNREFUSED</text>
+    </g>
+  <g>
+      <path d="M732 110V172" class="wire"/>
+      <circle cx="732" cy="172" r="3.5" fill="#fd8c66"/>
+      <rect x="598" y="26" width="268" height="84" rx="14" fill="#17171b" stroke="#ffffff" stroke-opacity="0.12"/>
+      <g transform="translate(614 46)">
+        <rect width="44" height="44" rx="11" fill="#0b0b0d" stroke="#ffffff" stroke-opacity="0.1"/>
+        <path transform="scale(1.375)" d="M5 17h5l3-7 5 13 3-6h6" fill="none" stroke="#fd8c66" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <text x="672" y="64" class="ptitle">API is up again</text>
+      <text x="672" y="88" class="pline">Down for about 4 min.</text>
+    </g>
+  <text x="300" y="166" class="mono small pending" text-anchor="middle">1/2</text><text x="356" y="166" class="mono small pending" text-anchor="middle">2/2</text>
+    <rect x="48" y="178" width="24" height="76" rx="12" class="up"/>
+    <rect x="128" y="178" width="24" height="76" rx="12" class="up"/>
+    <rect x="208" y="178" width="24" height="76" rx="12" class="up"/>
+    <rect x="288" y="178" width="24" height="76" rx="12" class="pending"/>
+    <rect x="344" y="178" width="24" height="76" rx="12" class="pending"/>
+    <rect x="400" y="178" width="24" height="76" rx="12" class="down"/>
+    <rect x="480" y="178" width="24" height="76" rx="12" class="down"/>
+    <rect x="560" y="178" width="24" height="76" rx="12" class="down"/>
+    <rect x="640" y="178" width="24" height="76" rx="12" class="down"/>
+    <rect x="720" y="178" width="24" height="76" rx="12" class="up"/>
+    <rect x="800" y="178" width="24" height="76" rx="12" class="up"/>
+    <rect x="880" y="178" width="24" height="76" rx="12" class="up"/>
+    <path d="M224 266v6h72v-6" class="tick"/><text x="260" y="294" class="mono small" text-anchor="middle">60 s</text>
+    <path d="M304 266v6h48v-6" class="tick"/><text x="328" y="294" class="mono small" text-anchor="middle">20 s</text>
+    <path d="M360 266v6h48v-6" class="tick"/><text x="384" y="294" class="mono small" text-anchor="middle">20 s</text>
+    <path d="M416 266v6h72v-6" class="tick"/><text x="452" y="294" class="mono small" text-anchor="middle">60 s</text>
+    <rect x="48" y="316" width="184" height="3" rx="1.5" class="up"/><text x="140" y="344" class="lbl up" text-anchor="middle">up</text>
+    <rect x="288" y="316" width="80" height="3" rx="1.5" class="pending"/><text x="328" y="344" class="lbl pending" text-anchor="middle">pending</text>
+    <rect x="400" y="316" width="264" height="3" rx="1.5" class="down"/><text x="532" y="344" class="lbl down" text-anchor="middle">down</text>
+    <rect x="720" y="316" width="184" height="3" rx="1.5" class="up"/><text x="812" y="344" class="lbl up" text-anchor="middle">up</text>
+  <text x="40" y="396" class="note">Check every 60 s, retry every 20 s, 2 retries. Pending beats send nothing.</text>
+</svg>

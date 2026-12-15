@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" role="img" aria-labelledby="t">
+  <title id="t">uptime: a dark dashboard with five sample monitors and the bars of their last 24 checks</title>
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #ededf0; }
+    .mono { font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace; }
+    .name { font-size: 18px; font-weight: 600; }
+    .target { font-size: 13px; fill: #8a8a92; }
+    .pct { font-size: 14px; text-anchor: end; }
+    .up { fill: #34d399; }
+    .pending { fill: #fbbf24; }
+    .down { fill: #f87171; }
+    .empty { fill: #ffffff; fill-opacity: 0.05; }
+  </style>
+  <defs>
+    <clipPath id="frame"><rect width="1200" height="520" rx="20"/></clipPath>
+    <radialGradient id="glow" cx="300" cy="250" r="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fd8c66" stop-opacity="0.2"/>
+      <stop offset="0.35" stop-color="#fd8c66" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#fd8c66" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="11" cy="11" r="1.3" fill="#ffffff" fill-opacity="0.16"/>
+    </pattern>
+    <radialGradient id="fade" cx="360" cy="250" r="640" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="0.75" stop-color="#fff" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="dotmask"><rect width="1200" height="520" fill="url(#fade)"/></mask>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#151519"/>
+      <stop offset="1" stop-color="#101013"/>
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="520" fill="#0b0b0d"/>
+    <rect width="1200" height="520" fill="url(#glow)"/>
+    <rect width="1200" height="520" fill="url(#dots)" mask="url(#dotmask)"/>
+
+    <!-- Mark and name -->
+    <g transform="translate(80 132)">
+      <rect width="84" height="84" rx="20" fill="#111114" stroke="#ffffff" stroke-opacity="0.12"/>
+      <path transform="translate(0 0) scale(2.625)" d="M5 17h5l3-7 5 13 3-6h6" fill="none" stroke="#fd8c66" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text x="74" y="322" font-size="108" font-weight="700" letter-spacing="-4">uptime</text>
+    <text x="80" y="370" font-size="24" fill="#a7a7ae" style="fill:#a7a7ae">HTTP(S), TCP and ping</text>
+    <text x="80" y="402" font-size="24" fill="#a7a7ae" style="fill:#a7a7ae">Alerts through alerta</text>
+
+    <!-- Dashboard panel -->
+    <rect x="560" y="58" width="600" height="440" rx="16" fill="#000" fill-opacity="0.6" filter="url(#shadow)"/>
+    <rect x="548" y="40" width="612" height="440" rx="16" fill="url(#panel)" stroke="#ffffff" stroke-opacity="0.14"/>
+    <line x1="564" y1="41" x2="1144" y2="41" stroke="#ffffff" stroke-opacity="0.08"/>
+    <text x="576" y="78" font-size="17" font-weight="600">Monitors</text>
+    <text x="1132" y="78" class="mono" font-size="14" text-anchor="end" style="fill:#8a8a92">3 up · 1 pending · 1 down</text>
+    <line x1="548" y1="98" x2="1160" y2="98" stroke="#ffffff" stroke-opacity="0.07"/>
+
+    <g id="rows">
+    <g><circle cx="582" cy="126" r="10" fill="#fbbf24" fill-opacity="0.18"/><circle cx="582" cy="126" r="5" class="pending"/>
+      <text x="598" y="132" class="name">API</text>
+      <text x="1136" y="132" class="mono pct pending">99.79%</text>
+      <text x="598" y="150" class="mono target">https://api.example.com/health</text>
+      <rect x="598.00" y="160" width="19.54" height="10" rx="5" class="up"/><rect x="620.54" y="160" width="19.54" height="10" rx="5" class="up"/><rect x="643.08" y="160" width="19.54" height="10" rx="5" class="up"/><rect x="665.63" y="160" width="19.54" height="10" rx="5" class="up"/><rect x="688.17" y="160" width="19.54" height="10" rx="5" class="up"/><rect x="710.71" y="160" width="19.54" height="10" rx="5" class="up"/><rect x="733.25" y="160" width="19.54" height="10" rx="5" class="up"/><rect x="755.79" y="160" width="19.54" height="10" rx="5" class="up"/><rect x="778.33" y="160" width="19.54" height="10" rx="5" class="up"/><rect x="800.88" y="160" width="19.54" height="10" rx="5" class="up"/><rect x="823.42" y="160" width="19.54" height="10" rx="5" class="up"/><rect x="845.96" y="160" width="19.54" height="10" rx="5" class="up"/><rect x="868.50" y="160" width="19.54" height="10" rx="5" class="up"/><rect x="891.04" y="160" width="19.54" height="10" rx="5" class="up"/><rect x="913.58" y="160" width="19.54" height="10" rx="5" class="up"/><rect x="936.13" y="160" width="19.54" height="10" rx="5" class="up"/><rect x="958.67" y="160" width="19.54" height="10" rx="5" class="up"/><rect x="981.21" y="160" width="19.54" height="10" rx="5" class="up"/><rect x="1003.75" y="160" width="19.54" height="10" rx="5" class="up"/><rect x="1026.29" y="160" width="19.54" height="10" rx="5" class="up"/><rect x="1048.83" y="160" width="19.54" height="10" rx="5" class="up"/><rect x="1071.38" y="160" width="19.54" height="10" rx="5" class="up"/><rect x="1093.92" y="160" width="19.54" height="10" rx="5" class="up"/><rect x="1116.46" y="160" width="19.54" height="10" rx="5" class="pending"/></g>
+    <g><circle cx="582" cy="200" r="5" class="up"/>
+      <text x="598" y="206" class="name">Mail</text>
+      <text x="1136" y="206" class="mono pct up">99.86%</text>
+      <text x="598" y="224" class="mono target">mail.example.com:993</text>
+      <rect x="598.00" y="234" width="19.54" height="10" rx="5" class="up"/><rect x="620.54" y="234" width="19.54" height="10" rx="5" class="up"/><rect x="643.08" y="234" width="19.54" height="10" rx="5" class="up"/><rect x="665.63" y="234" width="19.54" height="10" rx="5" class="up"/><rect x="688.17" y="234" width="19.54" height="10" rx="5" class="up"/><rect x="710.71" y="234" width="19.54" height="10" rx="5" class="up"/><rect x="733.25" y="234" width="19.54" height="10" rx="5" class="up"/><rect x="755.79" y="234" width="19.54" height="10" rx="5" class="up"/><rect x="778.33" y="234" width="19.54" height="10" rx="5" class="up"/><rect x="800.88" y="234" width="19.54" height="10" rx="5" class="down"/><rect x="823.42" y="234" width="19.54" height="10" rx="5" class="up"/><rect x="845.96" y="234" width="19.54" height="10" rx="5" class="up"/><rect x="868.50" y="234" width="19.54" height="10" rx="5" class="up"/><rect x="891.04" y="234" width="19.54" height="10" rx="5" class="up"/><rect x="913.58" y="234" width="19.54" height="10" rx="5" class="up"/><rect x="936.13" y="234" width="19.54" height="10" rx="5" class="up"/><rect x="958.67" y="234" width="19.54" height="10" rx="5" class="up"/><rect x="981.21" y="234" width="19.54" height="10" rx="5" class="up"/><rect x="1003.75" y="234" width="19.54" height="10" rx="5" class="up"/><rect x="1026.29" y="234" width="19.54" height="10" rx="5" class="up"/><rect x="1048.83" y="234" width="19.54" height="10" rx="5" class="up"/><rect x="1071.38" y="234" width="19.54" height="10" rx="5" class="up"/><rect x="1093.92" y="234" width="19.54" height="10" rx="5" class="up"/><rect x="1116.46" y="234" width="19.54" height="10" rx="5" class="up"/></g>
+    <g><rect x="556" y="254" width="596" height="70" rx="10" fill="#1e1e23" stroke="#ffffff" stroke-opacity="0.14"/><circle cx="582" cy="274" r="10" fill="#f87171" fill-opacity="0.18"/><circle cx="582" cy="274" r="5" class="down"/>
+      <text x="598" y="280" class="name">NAS</text>
+      <text x="1136" y="280" class="mono pct down">96.4%</text>
+      <text x="598" y="298" class="mono target">192.168.1.20</text>
+      <rect x="598.00" y="308" width="19.54" height="10" rx="5" class="up"/><rect x="620.54" y="308" width="19.54" height="10" rx="5" class="up"/><rect x="643.08" y="308" width="19.54" height="10" rx="5" class="up"/><rect x="665.63" y="308" width="19.54" height="10" rx="5" class="up"/><rect x="688.17" y="308" width="19.54" height="10" rx="5" class="up"/><rect x="710.71" y="308" width="19.54" height="10" rx="5" class="up"/><rect x="733.25" y="308" width="19.54" height="10" rx="5" class="up"/><rect x="755.79" y="308" width="19.54" height="10" rx="5" class="up"/><rect x="778.33" y="308" width="19.54" height="10" rx="5" class="up"/><rect x="800.88" y="308" width="19.54" height="10" rx="5" class="up"/><rect x="823.42" y="308" width="19.54" height="10" rx="5" class="up"/><rect x="845.96" y="308" width="19.54" height="10" rx="5" class="up"/><rect x="868.50" y="308" width="19.54" height="10" rx="5" class="up"/><rect x="891.04" y="308" width="19.54" height="10" rx="5" class="up"/><rect x="913.58" y="308" width="19.54" height="10" rx="5" class="up"/><rect x="936.13" y="308" width="19.54" height="10" rx="5" class="up"/><rect x="958.67" y="308" width="19.54" height="10" rx="5" class="up"/><rect x="981.21" y="308" width="19.54" height="10" rx="5" class="up"/><rect x="1003.75" y="308" width="19.54" height="10" rx="5" class="up"/><rect x="1026.29" y="308" width="19.54" height="10" rx="5" class="up"/><rect x="1048.83" y="308" width="19.54" height="10" rx="5" class="pending"/><rect x="1071.38" y="308" width="19.54" height="10" rx="5" class="pending"/><rect x="1093.92" y="308" width="19.54" height="10" rx="5" class="down"/><rect x="1116.46" y="308" width="19.54" height="10" rx="5" class="down"/></g>
+    <g><circle cx="582" cy="348" r="5" class="up"/>
+      <text x="598" y="354" class="name">Postgres</text>
+      <text x="1136" y="354" class="mono pct up">100%</text>
+      <text x="598" y="372" class="mono target">db.example.com:5432</text>
+      <rect x="598.00" y="382" width="19.54" height="10" rx="5" class="up"/><rect x="620.54" y="382" width="19.54" height="10" rx="5" class="up"/><rect x="643.08" y="382" width="19.54" height="10" rx="5" class="up"/><rect x="665.63" y="382" width="19.54" height="10" rx="5" class="up"/><rect x="688.17" y="382" width="19.54" height="10" rx="5" class="up"/><rect x="710.71" y="382" width="19.54" height="10" rx="5" class="up"/><rect x="733.25" y="382" width="19.54" height="10" rx="5" class="up"/><rect x="755.79" y="382" width="19.54" height="10" rx="5" class="up"/><rect x="778.33" y="382" width="19.54" height="10" rx="5" class="up"/><rect x="800.88" y="382" width="19.54" height="10" rx="5" class="up"/><rect x="823.42" y="382" width="19.54" height="10" rx="5" class="up"/><rect x="845.96" y="382" width="19.54" height="10" rx="5" class="up"/><rect x="868.50" y="382" width="19.54" height="10" rx="5" class="up"/><rect x="891.04" y="382" width="19.54" height="10" rx="5" class="up"/><rect x="913.58" y="382" width="19.54" height="10" rx="5" class="up"/><rect x="936.13" y="382" width="19.54" height="10" rx="5" class="up"/><rect x="958.67" y="382" width="19.54" height="10" rx="5" class="up"/><rect x="981.21" y="382" width="19.54" height="10" rx="5" class="up"/><rect x="1003.75" y="382" width="19.54" height="10" rx="5" class="up"/><rect x="1026.29" y="382" width="19.54" height="10" rx="5" class="up"/><rect x="1048.83" y="382" width="19.54" height="10" rx="5" class="up"/><rect x="1071.38" y="382" width="19.54" height="10" rx="5" class="up"/><rect x="1093.92" y="382" width="19.54" height="10" rx="5" class="up"/><rect x="1116.46" y="382" width="19.54" height="10" rx="5" class="up"/></g>
+    <g><circle cx="582" cy="422" r="5" class="up"/>
+      <text x="598" y="428" class="name">Website</text>
+      <text x="1136" y="428" class="mono pct up">100%</text>
+      <text x="598" y="446" class="mono target">https://example.com</text>
+      <rect x="598.00" y="456" width="19.54" height="10" rx="5" class="up"/><rect x="620.54" y="456" width="19.54" height="10" rx="5" class="up"/><rect x="643.08" y="456" width="19.54" height="10" rx="5" class="up"/><rect x="665.63" y="456" width="19.54" height="10" rx="5" class="up"/><rect x="688.17" y="456" width="19.54" height="10" rx="5" class="up"/><rect x="710.71" y="456" width="19.54" height="10" rx="5" class="up"/><rect x="733.25" y="456" width="19.54" height="10" rx="5" class="up"/><rect x="755.79" y="456" width="19.54" height="10" rx="5" class="up"/><rect x="778.33" y="456" width="19.54" height="10" rx="5" class="up"/><rect x="800.88" y="456" width="19.54" height="10" rx="5" class="up"/><rect x="823.42" y="456" width="19.54" height="10" rx="5" class="up"/><rect x="845.96" y="456" width="19.54" height="10" rx="5" class="up"/><rect x="868.50" y="456" width="19.54" height="10" rx="5" class="up"/><rect x="891.04" y="456" width="19.54" height="10" rx="5" class="up"/><rect x="913.58" y="456" width="19.54" height="10" rx="5" class="up"/><rect x="936.13" y="456" width="19.54" height="10" rx="5" class="up"/><rect x="958.67" y="456" width="19.54" height="10" rx="5" class="up"/><rect x="981.21" y="456" width="19.54" height="10" rx="5" class="up"/><rect x="1003.75" y="456" width="19.54" height="10" rx="5" class="up"/><rect x="1026.29" y="456" width="19.54" height="10" rx="5" class="up"/><rect x="1048.83" y="456" width="19.54" height="10" rx="5" class="up"/><rect x="1071.38" y="456" width="19.54" height="10" rx="5" class="up"/><rect x="1093.92" y="456" width="19.54" height="10" rx="5" class="up"/><rect x="1116.46" y="456" width="19.54" height="10" rx="5" class="up"/></g>
+    </g>
+  </g>
+</svg>
