@@ -71,9 +71,7 @@ Everything lives in `.env`. `.env.example` has every key with a comment.
 | `AUTH_PASSWORD_HASH` | Output of `yarn hash-password`. The server refuses to start without a valid hash.           |
 | `SESSION_TTL_HOURS`  | How long a login lasts. 1 to 720 hours.                                                     |
 | `ALERTA_URL`         | Base URL of alerta, e.g. `https://alerta.example.com`. Empty: no alerts at all.             |
-| `ALERTA_API_KEY`     | Your alerta API key (sent as `Authorization: Bearer`).                                      |
-| `ALERTA_ENDPOINTS`   | Comma-separated names of your alerta endpoints, e.g. `phone`.                               |
-| `ALERTA_TOPIC`       | alerta topic (inbox entry), default `uptime`.                                               |
+| `ALERTA_KEY`         | Key (`alerta_...`) of the alerta endpoint for the alerts, sent as `Authorization: Bearer`.  |
 
 > [!WARNING]
 > `TRUST_PROXY` decides which IP a failed login bans. Without a proxy leave it at `false`. Behind a
@@ -104,7 +102,7 @@ What counts as passed depends on the type:
 
 ## Alerts
 
-Only through alerta (`POST /api/notify`), and only when something changes that matters:
+Only through alerta (`POST /api/push`), and only when something changes that matters:
 
 - A monitor goes `down`: one push. Nothing more while it stays down.
 - It comes back `up`: one push ("up again", with how long it was down). After that the next outage
@@ -115,6 +113,10 @@ Only through alerta (`POST /api/notify`), and only when something changes that m
 If alerta can't be reached or rejects the push, the next check tries again, so no alert gets lost.
 That state is in Postgres and survives restarts. Both pushes of a monitor share a tag, so on the
 phone "up again" replaces "down".
+
+The pushes carry no topic and name no target. In alerta, create an endpoint (mine is called
+`uptime`), give it the targets that should get the alerts and put its key in `ALERTA_KEY`. Which
+phones or channels get them is decided there.
 
 ## Security
 
